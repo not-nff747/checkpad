@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="abyss">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkpad</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <span class="brand">Checkpad</span>
+        <select id="theme-select" title="Theme">
+          <option value="abyss">Dark Abyss</option>
+          <option value="aurora">Aurora Glass</option>
+          <option value="neon">Neon Flux</option>
+        </select>
+      </div>
+      <div class="sidebar-actions">
+        <button id="new-note-btn" class="btn primary">+ New Note</button>
+        <button id="zen-btn" class="btn" title="Ctrl+Shift+Z">Zen</button>
+      </div>
+      <div class="section-label">NOTES</div>
+      <ul id="note-list" class="note-list"></ul>
+      <div class="section-label">CHECKLIST (<span id="task-progress">0/0</span>)</div>
+      <div class="task-input-row">
+        <input id="task-input" type="text" placeholder="Add task..." />
+        <select id="task-priority">
+          <option value="Urgent">Urgent</option>
+          <option value="High">High</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <button id="add-task-btn" class="btn">+</button>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+    </aside>
+
+    <main class="editor-pane">
+      <header class="toolbar">
+        <input id="note-title" class="title-input" type="text" placeholder="Note title..." />
+        <div class="toolbar-actions">
+          <button id="preview-btn" class="btn">Preview</button>
+          <button id="lock-btn" class="btn">Lock</button>
+          <button id="delete-note-btn" class="btn danger">Delete</button>
+        </div>
+      </header>
+      <div class="editor-split">
+        <textarea id="note-editor" placeholder="Write markdown notes..."></textarea>
+        <div id="note-preview" class="preview hidden"></div>
+      </div>
+      <footer class="statusbar">
+        <span id="word-stats">0 words · 0 chars · 1 min read</span>
+        <span id="save-status">Saved locally</span>
+      </footer>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
